@@ -197,3 +197,49 @@ def test_failure(monkeypatch):
 
 def test_shipped():
     check_stream(load("examples/withdrawal.json"), load("examples/proofs.json"))
+
+
+def test_finite_box_and_positive_gap():
+    # The tiny bid on the higher strike needs a finite tail witness.
+    from bench.streams import SEEDS, stream
+
+    d = stream(SEEDS[0])
+    e = Engine(d["config"], tolerance="1/100000")
+    for ev in d["events"][:5]:
+        r = e.update(ev)
+        verify(e.book, r)
+    assert e.audit["boxes"] > 0
+    from fractions import Fraction
+
+    gaps = [Fraction(x["gap"]) for c in r["contracts"].values() for x in c.values()]
+    assert 0 < max(gaps) <= Fraction(1, 100000)
+
+
+def test_tick_and_fee_units():
+    d = demo()
+    d["config"]["fee"] = "5/2"
+    d["config"]["instruments"][0]["tick_size_steps"] = [
+        {"above_price": 3000, "tick_size": 20}
+    ]
+    engine = Engine(d["config"])
+    sym = next(iter(engine.book.options))
+    with pytest.raises(ValueError):
+        engine.update(event(1, {sym: {"ask": [3005, 1]}}))
+    for ev in d["events"][:4]:
+        report = engine.update(ev)
+    verify(engine.book, report)
+    assert report["contracts"]["Basket"]["upper"]["price"] == "1131/4"
+
+
+def test_laws_reprice():
+    d = demo()
+    engine = Engine(d["config"])
+    results = []
+    for ev in d["events"][:4]:
+        results.append(engine.update(ev))
+    assert engine.audit["transported"] > 0
+    a, b = [r["contracts"]["Basket"]["upper"] for r in results[-2:]]
+    assert (
+        a["law"] != b["law"]
+        and a["hedge"]["legs"][0]["version"] != b["hedge"]["legs"][0]["version"]
+    )

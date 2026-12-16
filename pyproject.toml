@@ -1,6 +1,6 @@
 [build-system]
-requires = ["setuptools>=77"]
-build-backend = "setuptools.build_meta"
+requires = ["uv_build>=0.11.0,<0.12"]
+build-backend = "uv_build"
 
 [project]
 name = "boundflow"
@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Offline, independently checkable static hedges for capped BTC and ETH contracts"
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
 dependencies = ["scipy==1.17.1", "numpy>=1.26,<2.7"]
 
@@ -17,11 +18,10 @@ boundflow = "boundflow.__main__:main"
 [project.urls]
 Repository = "https://github.com/nazeeh111/BoundFlow"
 
-[tool.setuptools]
-packages = ["boundflow"]
-
-[tool.setuptools.package-data]
-boundflow = ["*.html"]
+[tool.uv.build-backend]
+module-root = ""
+source-include = ["examples/**", "tests/**", "bench/**", "docs/**", "results/**"]
+source-exclude = ["**/__pycache__/**", "**/*.pyc"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]

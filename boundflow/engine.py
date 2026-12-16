@@ -1,8 +1,9 @@
 """Arrival-ordered updates with independent acceptance of all published results."""
 
 from fractions import Fraction as F
-from .check import Book, num, verify, witness, portfolio
-from .solver import Geometry, Model, Failure, Hedge, recover
+
+from .check import Book, num, portfolio, verify, witness
+from .solver import Failure, Geometry, Hedge, Model, recover
 
 METHODS = ("flow", "cold", "warm", "vertices", "cutting", "cache")
 
@@ -48,11 +49,18 @@ class Engine:
 
     def cached(self, c, sign):
         b = self.book
-        for hedge, law, basis in self.history.get((c, sign), ()):
+        pool = self.history.get((c, sign), [])
+        for i, (hedge, law, basis, old_value) in enumerate(pool):
             if any(k not in b.levels for k, q in hedge.legs):
                 continue
             cost = hedge.cost(b)
-            e = consistent_law(b, c, law)
+            # An unchanged measure has a fixed target expectation. Reject
+            # noncompetitive candidates before scanning all option moments.
+            e = (
+                consistent_law(b, c, law)
+                if 0 <= cost - sign * old_value <= self.tolerance
+                else None
+            )
             if e is not None and 0 <= cost - sign * e <= self.tolerance:
                 self.audit["reused"] += 1
                 return endpoint(b, sign, hedge, law, e)
@@ -61,6 +69,7 @@ class Engine:
                 e = consistent_law(b, c, shifted)
                 if e is not None and 0 <= cost - sign * e <= self.tolerance:
                     self.audit["transported"] += 1
+                    pool[i] = (hedge, shifted, basis, e)
                     return endpoint(b, sign, hedge, shifted, e)
         return None
 
@@ -102,7 +111,7 @@ class Engine:
             raise Failure("no exact finite witness recovered")
         if self.method in ("flow", "cache"):
             pool = self.history.setdefault(key, [])
-            pool.insert(0, (hedge, law, basis))
+            pool.insert(0, (hedge, law, basis, e))
             del pool[6:]
         return endpoint(b, sign, hedge, law, e)
 

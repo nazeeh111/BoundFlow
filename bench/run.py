@@ -5,21 +5,25 @@ import json
 import math
 import platform
 import resource
+import runpy
 import statistics
 import subprocess
 import sys
-
 from pathlib import Path
 from time import perf_counter_ns
-from .streams import stream, SEEDS
-from boundflow.check import digest, num, Book, verify
-from boundflow.engine import Engine, METHODS
-from boundflow.solver import _Highs
+
 import numpy
 import scipy
 
+from boundflow.check import digest, num
+from boundflow.engine import METHODS, Engine
+from boundflow.solver import _Highs
+
+from .streams import SEEDS, stream
+
 
 def worker(method):
+    checker = runpy.run_path("boundflow/check.py")
     rows = []
     for seed in SEEDS:
         data = stream(seed)
@@ -28,13 +32,13 @@ def worker(method):
             start = perf_counter_ns()
             if i == 0:
                 engine = Engine(data["config"], method=method, tolerance="1/100000")
-                independent = Book(data["config"])
+                independent = checker["Book"](data["config"])
             report = engine.update(event)
             encoded = json.dumps(report, sort_keys=True, separators=(",", ":"))
             # Charge every method for a second, independent input replay and check.
             before = perf_counter_ns()
             independent.apply(event)
-            verify(independent, json.loads(encoded))
+            checker["verify"](independent, json.loads(encoded))
             end = perf_counter_ns()
             widths = []
             prices = []
@@ -95,6 +99,9 @@ def summary(rows, peak):
     durations = [r["ms"] for r in rows]
     return dict(
         arrivals=len(rows),
+        complete_without_solve=sum(
+            r["solves"] == 0 and r["status"] == "theoretical" for r in rows
+        ),
         max_gap=max(r["max_gap"] for r in rows),
         verified=sum(r["status"] == "theoretical" for r in rows),
         inconsistent=sum(r["status"] == "proved_inconsistent" for r in rows),

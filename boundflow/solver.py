@@ -4,8 +4,9 @@ from dataclasses import dataclass
 from fractions import Fraction as F
 from functools import lru_cache
 from itertools import product
+
 import numpy as np
-from scipy.optimize._highspy._core import _Highs, HighsModelStatus, HighsStatus
+from scipy.optimize._highspy._core import HighsModelStatus, HighsStatus, _Highs
 
 INF = float("inf")
 RAYS = (0, 1)
@@ -42,6 +43,7 @@ class Geometry:
         self.rows = {}
         self.surfaces = {}
         self.separate = lru_cache(512)(self._separate)
+        self.component = lru_cache(16384)(self._component)
 
     def line(self, a, b, z):
         if (a, b, z) not in self.lines:
@@ -71,20 +73,22 @@ class Geometry:
     def _separate(self, c, sign, legs):
         return self.minimum(c, sign, legs, self.points(c))
 
-    def minimum(self, c, sign, legs, points):
-        # Reuse one-dimensional payoffs along each line, including intersections.
-        @lru_cache(None)
-        def component(axis, x):
-            return sum(
-                q
-                * column(self.options[key[0]], (x, x))
-                * (1 if key[1] == "ask" else -1)
-                for key, q in legs
-                if self.options[key[0]].axis == axis
-            )
+    def _component(self, legs, x):
+        return sum(q * column(self.options[s], (x, x)) for s, q in legs)
 
+    def minimum(self, c, sign, legs, points):
+        # Cache exact axis values independently across strikes, caps and sides.
+        rows = [[], []]
+        for (symbol, side), q in legs:
+            rows[self.options[symbol].axis].append((symbol, q if side == "ask" else -q))
+        left, right = map(tuple, rows)
         return min(
-            (component(0, x) + component(1, y) - sign * payoff(c, (x, y)), (x, y))
+            (
+                self.component(left, x)
+                + self.component(right, y)
+                - sign * payoff(c, (x, y)),
+                (x, y),
+            )
             for x, y in points
         )
 
@@ -231,11 +235,20 @@ class Model:
         return Hedge(cash, legs)
 
 
-def eliminate(matrix, n):
-    """Solve independent tight equalities for n atom probabilities."""
-    rows = [list(map(F, r)) for r in matrix]
+@lru_cache(512)
+def inverse_rows(points, options):
+    """Precompute the linear map from normalized tight prices to masses.
+
+    In degenerate cases select independent rows. Final feasibility always
+    uses the complete book, even for rows excluded by pivoting.
+    """
+    n = len(points)
+    m = len(options) + 1
+    rows = [[F(1)] * n] + [[F(column(o, p)) for p in points] for o in options]
+    for i, row in enumerate(rows):
+        row.extend(F(i == j) for j in range(m))
     for j in range(n):
-        i = next((k for k in range(j, len(rows)) if rows[k][j]), None)
+        i = next((k for k in range(j, m) if rows[k][j]), None)
         if i is None:
             return None
         rows[i], rows[j] = rows[j], rows[i]
@@ -244,7 +257,7 @@ def eliminate(matrix, n):
         for k, r in enumerate(rows):
             if k != j and r[j]:
                 rows[k] = [x - r[j] * y for x, y in zip(r, rows[j])]
-    return tuple(r[-1] for r in rows[:n])
+    return tuple(tuple((i, x) for i, x in enumerate(row[n:]) if x) for row in rows[:n])
 
 
 @dataclass(frozen=True)
@@ -255,15 +268,22 @@ class Support:
     def transport(self, b):
         if any(k not in b.levels for k in self.binding):
             return ()
-        rows = [[1] * (len(self.points) + 1)]
-        for k in self.binding:
-            o = b.options[k[0]]
-            rhs = b.cost(k) * (1 if k[1] == "ask" else -1) / b.df
-            rows.append([column(o, p) for p in self.points] + [rhs])
-        probs = eliminate(rows, len(self.points))
-        if not probs or min(probs) < 0:
+        transform = inverse_rows(
+            self.points, tuple(b.options[k[0]] for k in self.binding)
+        )
+        if not transform:
             return ()
-        return tuple((*p, v) for p, v in zip(self.points, probs) if v)
+        rhs = [F(1)] + [
+            b.cost(k) * (1 if k[1] == "ask" else -1) / b.df for k in self.binding
+        ]
+        atoms = []
+        for point, row in zip(self.points, transform):
+            mass = sum(v * rhs[i] for i, v in row)
+            if mass < 0:
+                return ()
+            if mass:
+                atoms.append((*point, mass))
+        return tuple(atoms)
 
 
 def recover(b, hedge, dual):

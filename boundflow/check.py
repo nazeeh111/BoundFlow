@@ -1,6 +1,7 @@
 """Standalone exact verifier. No solver, numerical tolerances or producer geometry."""
 
 from __future__ import annotations
+
 import argparse
 import hashlib
 import json

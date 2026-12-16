@@ -2,8 +2,10 @@
 
 import argparse
 import json
+from importlib.resources import files
 from pathlib import Path
-from .check import load, check_stream
+
+from .check import check_stream, load
 
 
 def main():
@@ -40,6 +42,14 @@ def main():
             b = check_stream(stream, load(args.proofs))
             print(f"Verified through arrival {b.seq} · snapshot {b.snapshot}")
             return
+        outputs = [
+            Path(path).resolve() for path in (args.output, args.workbench) if path
+        ]
+        if Path(args.stream).resolve() in outputs or len(set(outputs)) != len(outputs):
+            raise ValueError("use distinct stream, proof and workbench files")
+        from .check import fields
+
+        fields(stream, "config events")
         from .engine import Engine, hypothetical_repair
 
         engine = Engine(stream["config"], args.method, args.tolerance)
@@ -79,7 +89,9 @@ def main():
             print(data, end="")
         if args.workbench:
             template = (
-                Path(__file__).with_name("workbench.html").read_text(encoding="utf-8")
+                files("boundflow")
+                .joinpath("workbench.html")
+                .read_text(encoding="utf-8")
             )
             payload = json.dumps([stream, records, trace]).replace("<", "\\u003c")
             Path(args.workbench).write_text(

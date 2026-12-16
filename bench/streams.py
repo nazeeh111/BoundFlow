@@ -1,10 +1,11 @@
 """Deterministic additional streams. No venue data or dependency on the engine."""
 
-from random import Random
-from examples.generate import config, event, option
 from copy import deepcopy
+from random import Random
 
-SEEDS = (94173, 618033)
+from examples.generate import config, event, option
+
+SEEDS = (271828, 161803)
 
 
 def stream(seed):

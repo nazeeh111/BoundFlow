@@ -130,7 +130,7 @@ function render(){
  }
  put("changes",updates.join(" · ")||"Book clock advanced");
  const affected=last?.[side].hedge.legs.some(l=>t.invalidated.some(([s,k])=>s===l.symbol&&k===l.side));
- put("caption",affected?"Previous "+side+" hedge lost a quoted leg. "+(d?"Replacement shown below.":""):"");
+ put("caption",affected?"Previous "+side+" hedge lost a quoted leg. "+(d?"The selected hedge replaces it.":""):"");
  put("label",d?"Price interval":"Interval withheld");
  put("status",d?"Verified · theoretical":"");
  el("metrics").innerHTML="";
