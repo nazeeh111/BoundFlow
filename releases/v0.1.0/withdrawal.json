@@ -1,0 +1,323 @@
+{
+  "config": {
+    "format": "boundflow/1",
+    "source": "synthetic",
+    "expiry_ms": 1806048000000,
+    "window_ms": 1800000,
+    "indices": [
+      "btc_usdc",
+      "eth_usdc"
+    ],
+    "discount": "1",
+    "fee": 0,
+    "ttl_ms": 60000,
+    "contracts": [
+      {
+        "name": "Basket",
+        "btc": "1/10",
+        "eth": 1,
+        "strike": 12000,
+        "cap": 1000
+      },
+      {
+        "name": "Spread",
+        "btc": "1/10",
+        "eth": -1,
+        "strike": 6000,
+        "cap": 1000
+      }
+    ],
+    "instruments": [
+      {
+        "instrument_name": "BTC_USDC-26MAR27-85000-C",
+        "kind": "option",
+        "instrument_type": "linear",
+        "base_currency": "BTC",
+        "quote_currency": "USDC",
+        "settlement_currency": "USDC",
+        "contract_size": 1,
+        "price_index": "btc_usdc",
+        "expiration_timestamp": 1806048000000,
+        "creation_timestamp": 1805875200000,
+        "option_type": "call",
+        "strike": 85000,
+        "is_active": true,
+        "state": "open",
+        "tick_size": "1",
+        "tick_size_steps": [],
+        "min_trade_amount": "1/100",
+        "window_ms": 1800000
+      },
+      {
+        "instrument_name": "BTC_USDC-26MAR27-90000-C",
+        "kind": "option",
+        "instrument_type": "linear",
+        "base_currency": "BTC",
+        "quote_currency": "USDC",
+        "settlement_currency": "USDC",
+        "contract_size": 1,
+        "price_index": "btc_usdc",
+        "expiration_timestamp": 1806048000000,
+        "creation_timestamp": 1805875200000,
+        "option_type": "call",
+        "strike": 90000,
+        "is_active": true,
+        "state": "open",
+        "tick_size": "1",
+        "tick_size_steps": [],
+        "min_trade_amount": "1/100",
+        "window_ms": 1800000
+      },
+      {
+        "instrument_name": "BTC_USDC-26MAR27-100000-C",
+        "kind": "option",
+        "instrument_type": "linear",
+        "base_currency": "BTC",
+        "quote_currency": "USDC",
+        "settlement_currency": "USDC",
+        "contract_size": 1,
+        "price_index": "btc_usdc",
+        "expiration_timestamp": 1806048000000,
+        "creation_timestamp": 1805875200000,
+        "option_type": "call",
+        "strike": 100000,
+        "is_active": true,
+        "state": "open",
+        "tick_size": "1",
+        "tick_size_steps": [],
+        "min_trade_amount": "1/100",
+        "window_ms": 1800000
+      },
+      {
+        "instrument_name": "ETH_USDC-26MAR27-2500-C",
+        "kind": "option",
+        "instrument_type": "linear",
+        "base_currency": "ETH",
+        "quote_currency": "USDC",
+        "settlement_currency": "USDC",
+        "contract_size": 1,
+        "price_index": "eth_usdc",
+        "expiration_timestamp": 1806048000000,
+        "creation_timestamp": 1805875200000,
+        "option_type": "call",
+        "strike": 2500,
+        "is_active": true,
+        "state": "open",
+        "tick_size": "1",
+        "tick_size_steps": [],
+        "min_trade_amount": "1/100",
+        "window_ms": 1800000
+      },
+      {
+        "instrument_name": "ETH_USDC-26MAR27-3000-C",
+        "kind": "option",
+        "instrument_type": "linear",
+        "base_currency": "ETH",
+        "quote_currency": "USDC",
+        "settlement_currency": "USDC",
+        "contract_size": 1,
+        "price_index": "eth_usdc",
+        "expiration_timestamp": 1806048000000,
+        "creation_timestamp": 1805875200000,
+        "option_type": "call",
+        "strike": 3000,
+        "is_active": true,
+        "state": "open",
+        "tick_size": "1",
+        "tick_size_steps": [],
+        "min_trade_amount": "1/100",
+        "window_ms": 1800000
+      },
+      {
+        "instrument_name": "ETH_USDC-26MAR27-4000-C",
+        "kind": "option",
+        "instrument_type": "linear",
+        "base_currency": "ETH",
+        "quote_currency": "USDC",
+        "settlement_currency": "USDC",
+        "contract_size": 1,
+        "price_index": "eth_usdc",
+        "expiration_timestamp": 1806048000000,
+        "creation_timestamp": 1805875200000,
+        "option_type": "call",
+        "strike": 4000,
+        "is_active": true,
+        "state": "open",
+        "tick_size": "1",
+        "tick_size_steps": [],
+        "min_trade_amount": "1/100",
+        "window_ms": 1800000
+      },
+      {
+        "instrument_name": "ETH_USDC-26MAR27-3000-P",
+        "kind": "option",
+        "instrument_type": "linear",
+        "base_currency": "ETH",
+        "quote_currency": "USDC",
+        "settlement_currency": "USDC",
+        "contract_size": 1,
+        "price_index": "eth_usdc",
+        "expiration_timestamp": 1806048000000,
+        "creation_timestamp": 1805875200000,
+        "option_type": "put",
+        "strike": 3000,
+        "is_active": true,
+        "state": "open",
+        "tick_size": "1",
+        "tick_size_steps": [],
+        "min_trade_amount": "1/100",
+        "window_ms": 1800000
+      }
+    ]
+  },
+  "events": [
+    {
+      "seq": 1,
+      "at_ms": 1805961601000,
+      "updates": {
+        "BTC_USDC-26MAR27-85000-C": {
+          "ask": [
+            5400,
+            3
+          ]
+        },
+        "ETH_USDC-26MAR27-2500-C": {
+          "ask": [
+            570,
+            10
+          ]
+        },
+        "ETH_USDC-26MAR27-3000-P": {
+          "ask": [
+            140,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "seq": 2,
+      "at_ms": 1805961602000,
+      "updates": {
+        "ETH_USDC-26MAR27-3000-C": {
+          "ask": [
+            170,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "seq": 3,
+      "at_ms": 1805961603000,
+      "updates": {
+        "BTC_USDC-26MAR27-90000-C": {
+          "ask": [
+            1400,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "at_ms": 1805961604000,
+      "updates": {
+        "BTC_USDC-26MAR27-90000-C": {
+          "ask": [
+            1100,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "at_ms": 1805961605000,
+      "updates": {
+        "BTC_USDC-26MAR27-90000-C": {
+          "ask": null
+        }
+      }
+    },
+    {
+      "seq": 6,
+      "at_ms": 1805961606000,
+      "updates": {
+        "BTC_USDC-26MAR27-90000-C": {
+          "ask": [
+            1600,
+            4
+          ],
+          "bid": [
+            1300,
+            2
+          ]
+        },
+        "BTC_USDC-26MAR27-100000-C": {
+          "ask": [
+            200,
+            1
+          ]
+        },
+        "ETH_USDC-26MAR27-4000-C": {
+          "ask": [
+            40,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "seq": 7,
+      "at_ms": 1805961607000,
+      "updates": {
+        "BTC_USDC-26MAR27-90000-C": {
+          "bid": [
+            1700,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "seq": 8,
+      "at_ms": 1805961608000,
+      "updates": {
+        "BTC_USDC-26MAR27-90000-C": {
+          "bid": null
+        }
+      }
+    },
+    {
+      "seq": 10,
+      "at_ms": 1805961610000,
+      "updates": {
+        "ETH_USDC-26MAR27-3000-C": {
+          "ask": [
+            180,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "seq": 11,
+      "at_ms": 1805961611000,
+      "updates": {
+        "BTC_USDC-26MAR27-90000-C": {
+          "ask": [
+            1200,
+            3
+          ]
+        },
+        "ETH_USDC-26MAR27-3000-P": {
+          "ask": [
+            140,
+            5
+          ]
+        }
+      }
+    }
+  ]
+}
