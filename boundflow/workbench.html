@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>BoundFlow · Quote replay</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142b31;--sea:#00695e;--line:#d5e0de;--dim:#53686c;--orange:#9e3d21}
+body{margin:0;background:#f5f7f6;color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1200px;padding:0 32px;margin:auto}
+header{background:#122d32;color:#fff}
+header>div,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div{height:64px}
+header span{color:#c6dbd9}
+header strong{font-size:20px;letter-spacing:-.6px}
+.end{margin-left:auto}
+main{padding-block:28px}
+h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.7px}h2{font-size:18px;letter-spacing:-.3px}
+h3{font-size:14px}p,small,.muted{color:var(--dim)}small{font-size:13px}strong,h1,h2,h3,b{font-weight:600}
+button,select{border:1px solid #b5c8c4;color:var(--ink);font:inherit;font-weight:500;background:#fff;border-radius:6px;padding:0 12px;height:36px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button:hover:enabled,select:hover{background:#e1f2ee}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #df782d}
+button[aria-pressed=true],button[aria-pressed=true]:hover{color:white;background:var(--sea);border-color:var(--sea)}
+nav{gap:4px}#title{margin:0 0 20px}
+.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:20px;align-items:start}
+section{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+section+section{margin-top:20px}
+#price{font-size:36px;line-height:1.3;letter-spacing:-1px;font-weight:500;margin-top:4px}
+#price small{letter-spacing:0}
+#chart{width:100%;display:block;cursor:pointer;margin:16px 0}
+#changes{color:var(--sea);font-weight:500;margin-top:16px;overflow-wrap:anywhere}
+#caption{margin-bottom:16px}
+#bar{border-top:1px solid var(--line);padding-top:16px}
+.bad{color:var(--orange)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+th,td{text-align:right;padding:8px 4px;border-bottom:1px solid #e3ebe9;overflow-wrap:anywhere}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+tr:last-child td{border-bottom:0}
+th{font-weight:500;color:var(--dim);font-size:13px}
+code,pre{font:13px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+summary{cursor:pointer;color:var(--sea);font-weight:500}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+aside p{margin-top:8px}
+#event{font-size:20px;letter-spacing:-.4px}
+#metrics td{font-weight:500}#metrics td:last-child{color:var(--sea)}
+footer{margin-top:24px;color:var(--dim);font-size:13px}
+#meta{margin-top:8px;overflow-wrap:anywhere}
+@media(max-width:860px){.layout{grid-template-columns:1fr}main,header>div{padding-inline:16px}.end{margin-left:0}.row{justify-content:space-between}header>div span:last-child{margin-left:auto}#price{font-size:28px}section{padding:16px}}
+@media(max-width:520px){header span:first-of-type{display:none}h1{font-size:22px}table{font-size:13px}th{font-size:12px}main{padding-block:16px}#bar{gap:8px}#price{font-size:24px}#event{font-size:18px}}
+</style>
+<header><div>
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 7H13V13H22V5H30M2 26H13V21H22V26H30" stroke="#79e2c4" fill="none" stroke-width="3"/></svg>
+<strong>BoundFlow</strong><span>Quote replay</span><span id="source" class="end"></span></div></header>
+<main>
+<div class="row" id="title"><div><h1>BTC &amp; ETH <span id="kind"></span></h1><p id="terms"></p></div>
+<select class="end" id="contract" aria-label="Contract"></select></div>
+<div class="layout">
+<div>
+<section>
+<div class="row"><h2 id="label">Price interval</h2><small class="end" id="status"></small></div>
+<div id="price" aria-live="polite"></div>
+<svg id="chart" role="img" aria-label="Price intervals by arrival, with interruptions for missing proofs or inconsistencies" viewBox="0 0 640 234"></svg>
+<div class="row" id="bar"><strong id="event"></strong><small id="stamp"></small>
+<nav class="end"><button id="prev">Previous</button><button id="next">Next</button></nav></div>
+<div id="changes"></div><p id="caption"></p>
+<div id="metrics"></div>
+</section>
+<section><div class="row"><h2>Available quotes</h2><small class="end">USDC per coin</small></div><div id="book"></div></section>
+</div>
+<aside>
+<section><div class="row"><h2 id="position">Static hedge</h2><nav id="direction" class="end"><button id="lower">Lower</button><button id="upper">Upper</button></nav></div>
+<div id="hedge"></div></section>
+<section><h2 id="lawtitle">Joint distribution</h2><div id="law"></div></section>
+<section><h2>Snapshot</h2><div id="meta"></div><details><summary>Exact certificate</summary><pre id="proof"></pre></details></section>
+</aside>
+</div>
+<footer>Offline analysis only · Continuous theoretical positions · Displayed depth does not constrain size · No orders</footer>
+</main>
+<script>
+"use strict";
+const [stream,records,trace]=/*DATA*/;
+const cfg=stream.config, el=id=>document.getElementById(id), put=(id,v)=>el(id).textContent=v;
+const value=v=>{const [a,b=1]=String(v).split("/");return Number(a)/Number(b)};
+const fmt=n=>value(n).toLocaleString("en-US",{maximumFractionDigits:4});
+const short=s=>s.replace(/_USDC-[^-]+-/," ").replace(/-C$/," C").replace(/-P$/," P");
+function table(head,rows){
+  function row(cells,t){return "<tr>"+cells.map(x=>"<"+t+">"+x+"</"+t+">").join("")+"</tr>"}
+  return "<table><thead>"+row(head,"th")+"</thead><tbody>"+rows.map(a=>row(a,"td")).join("")+"</tbody></table>"
+}
+let index=Math.max(0,stream.events.findIndex(e=>Object.values(e.updates).some(v=>!v||Object.values(v).includes(null)))), side="upper";
+for(const c of cfg.contracts) el("contract").add(new Option(c.name,c.name));
+put("source",cfg.source==="synthetic"?"Synthetic replay":"Local replay");
+function chart(c){
+ const w=574/records.length, x=i=>54+w*i, y=n=>192-168*value(n)/(value(c.cap)*value(cfg.discount));
+ let svg="";
+ for(let j=0;j<=4;j++){
+  let level=j*value(c.cap)*value(cfg.discount)/4;
+  svg+='<path d="M54 '+y(level)+'H628" stroke="#dce6e4" stroke-dasharray="3 4"/><text x="46" y="'+(y(level)+4)+'" fill="#53686c" text-anchor="end" font-size="13">'+fmt(level)+'</text>'
+ }
+ records.forEach((r,i)=>{
+  let d=r.contracts?.[c.name],prev=records[i-1]?.contracts?.[c.name],mid=x(i+.5);
+  if(d){
+    let hi=y(d.upper.price),lo=y(d.lower.price);
+    svg+='<rect x="'+x(i)+'" y="'+hi+'" width="'+(w+.3)+'" height="'+Math.max(0,lo-hi)+'" fill="'+(i===index?"#99dec9":"#d9f1ea")+'"/>';
+    for(const s of ["upper","lower"]){
+     const py=y(d[s].price);
+     svg+='<path d="M'+x(i)+' '+(prev?y(prev[s].price):py)+'V'+py+'H'+x(i+1)+'" fill="none" stroke="#00695e" stroke-width="2.2"/>';
+    }
+    if(i===index)svg+='<path d="M'+mid+' 16V198" stroke="#142b31" stroke-dasharray="4 3"/>'+[hi,lo].map(py=>'<circle cx="'+mid+'" cy="'+py+'" r="5" fill="#142b31" stroke="white" stroke-width="2"/>').join("");
+  }else svg+='<rect x="'+x(i)+'" y="24" width="'+w+'" height="168" fill="#fcebe3"/><text x="'+mid+'" y="112" fill="#9e3d21" text-anchor="middle">×</text>';
+  if(i===index||i%Math.ceil(records.length/12)===0)svg+='<text x="'+mid+'" y="218" font-size="14" text-anchor="middle" fill="'+(i===index?"#142b31":"#53686c")+'" font-weight="'+(i===index?600:400)+'">'+r.seq+'</text>'
+ });
+ el("chart").innerHTML=svg;
+}
+function render(){
+ const c=cfg.contracts.find(c=>c.name===el("contract").value),r=records[index],d=r.contracts?.[c.name],t=trace[index],e=stream.events[index],last=records[index-1]?.contracts?.[c.name];
+ put("kind",value(c.eth)>0?"basket":"spread");
+ put("terms",c.btc+" BTC "+(value(c.eth)>0?"+ ":"− ")+String(c.eth).replace("-","")+" ETH · Strike "+fmt(c.strike)+" · Cap "+fmt(c.cap)+" USDC");
+ put("event","Arrival "+r.seq);put("stamp",new Date(e.at_ms).toISOString().slice(11,23)+" UTC");
+ el("prev").disabled=!index;el("next").disabled=index===records.length-1;
+ el("direction").hidden=!d; el("direction").style.display=d?"flex":"none";
+ for(const s of ["lower","upper"])el(s).setAttribute("aria-pressed",s===side);
+ const updates=[];
+ if(t.reset)updates.push("Sequence gap cleared the prior book");
+ for(const [symbol,sides] of Object.entries(e.updates)){
+  if(!sides)updates.push(short(symbol)+" removed");
+  else for(const [s,p] of Object.entries(sides))updates.push(short(symbol)+" "+s+(p?" at "+fmt(p[0]):" withdrawn"))
+ }
+ put("changes",updates.join(" · ")||"Book clock advanced");
+ const affected=last?.[side].hedge.legs.some(l=>t.invalidated.some(([s,k])=>s===l.symbol&&k===l.side));
+ put("caption",affected?"Previous "+side+" hedge lost a quoted leg. "+(d?"Replacement shown below.":""):"");
+ put("label",d?"Price interval":"Interval withheld");
+ put("status",d?"Verified · theoretical":"");
+ el("metrics").innerHTML="";
+ let h=r.proof;
+ if(d){
+  el("price").innerHTML=fmt(d.lower.price)+" – "+fmt(d.upper.price)+" <small>USDC · rounded</small>";
+  el("metrics").innerHTML=table(["Endpoint","Bound","Witness value","Gap · USDC"],["lower","upper"].map(s=>[s==="upper"?"Upper":"Lower",d[s].price,d[s].expectation,d[s].gap]));
+  h=d[side].hedge;
+  put("position","Static hedge");put("lawtitle","Joint distribution");
+  el("law").innerHTML="<p>"+(side==="upper"?"Upper":"Lower")+" witness · exact probabilities</p>"+table(["BTC index","ETH index","Mass"],d[side].law);
+ }else{
+  put("price",h?"Proved inconsistency":"Solver failure");
+  put("position",h?"Contradiction portfolio":"No certificate");
+  put("lawtitle",h?"Hypothetical repair":"Diagnostic");
+  put("law",h?"Remove the listed sides and solve again. This suggestion is unapplied and may leave other conflicts.":r.reason)
+ }
+ el("hedge").innerHTML=h?'<p>'+(d&&side==="lower"?"Superhedge of the negated payoff":d?"Superhedge of the payoff":"Negative cost · nonnegative payoff")+'</p>'+table(["Instrument","Side","Quantity"],[["Cash at expiry","USDC",h.cash],...h.legs.map(l=>[short(l.symbol),l.side,l.quantity])]):"";
+ el("book").innerHTML=t.levels.length?table(["Instrument","Side","Price","Depth","Arrival"],t.levels.map(([s,...rest])=>[short(s),...rest])):"<p>Cash only</p>";
+ put("meta",new Date(cfg.expiry_ms).toISOString().slice(0,10)+" · 07:30–08:00 UTC TWAP · discount "+cfg.discount+" · fee "+cfg.fee+" USDC");
+ put("proof",JSON.stringify(r,null,2));chart(c);
+}
+el("chart").onclick=e=>{const box=e.currentTarget.getBoundingClientRect();index=Math.max(0,Math.min(records.length-1,Math.floor(((e.clientX-box.left)/box.width*640-54)*records.length/574)));render()};
+el("prev").onclick=()=>{if(index)index--;render()};
+el("next").onclick=()=>{if(index<records.length-1)index++;render()};
+el("contract").onchange=render;
+for(const s of ["lower","upper"])el(s).onclick=()=>{side=s;render()};
+render();
+</script></html>

@@ -1,0 +1,1308 @@
+[
+  {
+    "snapshot": "a014d4053cbaaec937c1374424d12c9bd6c8d7fe86539f350ed6a21249d3743c",
+    "seq": 1,
+    "status": "theoretical",
+    "contracts": {
+      "Basket": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "4000",
+              "21/100"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ],
+            [
+              "90000",
+              "3000",
+              "51/100"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "500",
+          "hedge": {
+            "cash": "-1000/3",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-85000-C",
+                "side": "ask",
+                "version": 1,
+                "quantity": "1/15"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-2500-C",
+                "side": "ask",
+                "version": 1,
+                "quantity": "2/3"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-P",
+                "side": "ask",
+                "version": 1,
+                "quantity": "2/3"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "11/50"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ],
+            [
+              "90000",
+              "4000",
+              "21/100"
+            ],
+            [
+              "100000",
+              "3000",
+              "29/100"
+            ]
+          ],
+          "expectation": "500",
+          "gap": "0"
+        }
+      },
+      "Spread": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "18/25"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "1360/3",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-85000-C",
+                "side": "ask",
+                "version": 1,
+                "quantity": "1/15"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-P",
+                "side": "ask",
+                "version": 1,
+                "quantity": "2/3"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "41/75"
+            ],
+            [
+              "100000",
+              "3000",
+              "13/75"
+            ],
+            [
+              "95000",
+              "2500",
+              "7/25"
+            ]
+          ],
+          "expectation": "1360/3",
+          "gap": "0"
+        }
+      }
+    }
+  },
+  {
+    "snapshot": "d94b15b53b0f3725165f3e1a8f5da946c28836a17b5317dcc4514b75a2ff4101",
+    "seq": 2,
+    "status": "theoretical",
+    "contracts": {
+      "Basket": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "4000",
+              "17/100"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ],
+            [
+              "90000",
+              "3000",
+              "11/20"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "1420/3",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-85000-C",
+                "side": "ask",
+                "version": 1,
+                "quantity": "1/15"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-C",
+                "side": "ask",
+                "version": 2,
+                "quantity": "2/3"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "37/150"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ],
+            [
+              "90000",
+              "4000",
+              "17/100"
+            ],
+            [
+              "100000",
+              "3000",
+              "91/300"
+            ]
+          ],
+          "expectation": "1420/3",
+          "gap": "0"
+        }
+      },
+      "Spread": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "18/25"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "1360/3",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-85000-C",
+                "side": "ask",
+                "version": 1,
+                "quantity": "1/15"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-P",
+                "side": "ask",
+                "version": 1,
+                "quantity": "2/3"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "41/75"
+            ],
+            [
+              "100000",
+              "3000",
+              "13/75"
+            ],
+            [
+              "95000",
+              "2500",
+              "7/25"
+            ]
+          ],
+          "expectation": "1360/3",
+          "gap": "0"
+        }
+      }
+    }
+  },
+  {
+    "snapshot": "cb484d80af518daa66ea45bf3d6ee63ef7bc8abde48187834c4e05fd938ed34c",
+    "seq": 3,
+    "status": "theoretical",
+    "contracts": {
+      "Basket": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "4000",
+              "17/100"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ],
+            [
+              "90000",
+              "3000",
+              "11/20"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "310",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-90000-C",
+                "side": "ask",
+                "version": 3,
+                "quantity": "1/10"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-C",
+                "side": "ask",
+                "version": 2,
+                "quantity": "1"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "41/100"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ],
+            [
+              "90000",
+              "4000",
+              "17/100"
+            ],
+            [
+              "100000",
+              "3000",
+              "7/50"
+            ]
+          ],
+          "expectation": "310",
+          "gap": "0"
+        }
+      },
+      "Spread": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "18/25"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "280",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-90000-C",
+                "side": "ask",
+                "version": 3,
+                "quantity": "1/10"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-P",
+                "side": "ask",
+                "version": 1,
+                "quantity": "1"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "18/25"
+            ],
+            [
+              "95000",
+              "2500",
+              "7/25"
+            ]
+          ],
+          "expectation": "280",
+          "gap": "0"
+        }
+      }
+    }
+  },
+  {
+    "snapshot": "e8dd894ec761bc3e4f78fb730611325b01af964838291cf137bbbcbc143f5eb1",
+    "seq": 4,
+    "status": "theoretical",
+    "contracts": {
+      "Basket": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "4000",
+              "17/100"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ],
+            [
+              "90000",
+              "3000",
+              "11/20"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "280",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-90000-C",
+                "side": "ask",
+                "version": 4,
+                "quantity": "1/10"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-C",
+                "side": "ask",
+                "version": 2,
+                "quantity": "1"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "11/25"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ],
+            [
+              "90000",
+              "4000",
+              "17/100"
+            ],
+            [
+              "100000",
+              "3000",
+              "11/100"
+            ]
+          ],
+          "expectation": "280",
+          "gap": "0"
+        }
+      },
+      "Spread": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "18/25"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "250",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-90000-C",
+                "side": "ask",
+                "version": 4,
+                "quantity": "1/10"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-P",
+                "side": "ask",
+                "version": 1,
+                "quantity": "1"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "3/4"
+            ],
+            [
+              "90000",
+              "2000",
+              "3/100"
+            ],
+            [
+              "95000",
+              "2500",
+              "11/50"
+            ]
+          ],
+          "expectation": "250",
+          "gap": "0"
+        }
+      }
+    }
+  },
+  {
+    "snapshot": "d3d8f53a097f245ed9f0b20a0bb5131674dc9973e789ecd0fadd01fc7f84641c",
+    "seq": 5,
+    "status": "theoretical",
+    "contracts": {
+      "Basket": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "4000",
+              "17/100"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ],
+            [
+              "90000",
+              "3000",
+              "11/20"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "1420/3",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-85000-C",
+                "side": "ask",
+                "version": 1,
+                "quantity": "1/15"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-C",
+                "side": "ask",
+                "version": 2,
+                "quantity": "2/3"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "37/150"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ],
+            [
+              "90000",
+              "4000",
+              "17/100"
+            ],
+            [
+              "100000",
+              "3000",
+              "91/300"
+            ]
+          ],
+          "expectation": "1420/3",
+          "gap": "0"
+        }
+      },
+      "Spread": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "18/25"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "1360/3",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-85000-C",
+                "side": "ask",
+                "version": 1,
+                "quantity": "1/15"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-P",
+                "side": "ask",
+                "version": 1,
+                "quantity": "2/3"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "41/75"
+            ],
+            [
+              "100000",
+              "3000",
+              "13/75"
+            ],
+            [
+              "95000",
+              "2500",
+              "7/25"
+            ]
+          ],
+          "expectation": "1360/3",
+          "gap": "0"
+        }
+      }
+    }
+  },
+  {
+    "snapshot": "e6a6a78c0a70d9e482bce573237ae98663ead389dd6cc8347d9d4143916d16bb",
+    "seq": 6,
+    "status": "theoretical",
+    "contracts": {
+      "Basket": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "161/200"
+            ],
+            [
+              "0",
+              "12000",
+              "1/200"
+            ],
+            [
+              "80000",
+              "4000",
+              "2/25"
+            ],
+            [
+              "100000",
+              "2000",
+              "1/10"
+            ],
+            [
+              "120000",
+              "0",
+              "1/100"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "330",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-90000-C",
+                "side": "ask",
+                "version": 6,
+                "quantity": "1/10"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-C",
+                "side": "ask",
+                "version": 2,
+                "quantity": "1"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "39/100"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ],
+            [
+              "90000",
+              "4000",
+              "17/100"
+            ],
+            [
+              "100000",
+              "3000",
+              "4/25"
+            ]
+          ],
+          "expectation": "330",
+          "gap": "0"
+        }
+      },
+      "Spread": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "2500",
+              "3/25"
+            ],
+            [
+              "0",
+              "3000",
+              "77/100"
+            ],
+            [
+              "100000",
+              "4000",
+              "549/5000"
+            ],
+            [
+              "1100000",
+              "104000",
+              "1/5000"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "300",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-90000-C",
+                "side": "ask",
+                "version": 6,
+                "quantity": "1/10"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-P",
+                "side": "ask",
+                "version": 1,
+                "quantity": "1"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "7/10"
+            ],
+            [
+              "100000",
+              "3000",
+              "1/50"
+            ],
+            [
+              "95000",
+              "2500",
+              "7/25"
+            ]
+          ],
+          "expectation": "300",
+          "gap": "0"
+        }
+      }
+    }
+  },
+  {
+    "snapshot": "767e5ed02c40b764fbef60aeeae56d4e839e74e22a3d02014f0d576bb6cbe5fc",
+    "seq": 7,
+    "status": "proved_inconsistent",
+    "proof": {
+      "cash": "0",
+      "legs": [
+        {
+          "symbol": "BTC_USDC-26MAR27-90000-C",
+          "side": "ask",
+          "version": 6,
+          "quantity": "1"
+        },
+        {
+          "symbol": "BTC_USDC-26MAR27-90000-C",
+          "side": "bid",
+          "version": 7,
+          "quantity": "1"
+        }
+      ]
+    }
+  },
+  {
+    "snapshot": "4a9ec9d2457d39d54269009bedbffccc74619dbe92929cedf1a94008c3e0baed",
+    "seq": 8,
+    "status": "theoretical",
+    "contracts": {
+      "Basket": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "161/200"
+            ],
+            [
+              "0",
+              "12000",
+              "1/200"
+            ],
+            [
+              "80000",
+              "4000",
+              "2/25"
+            ],
+            [
+              "100000",
+              "2000",
+              "1/10"
+            ],
+            [
+              "120000",
+              "0",
+              "1/100"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "330",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-90000-C",
+                "side": "ask",
+                "version": 6,
+                "quantity": "1/10"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-C",
+                "side": "ask",
+                "version": 2,
+                "quantity": "1"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "39/100"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ],
+            [
+              "90000",
+              "4000",
+              "17/100"
+            ],
+            [
+              "100000",
+              "3000",
+              "4/25"
+            ]
+          ],
+          "expectation": "330",
+          "gap": "0"
+        }
+      },
+      "Spread": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "2500",
+              "3/25"
+            ],
+            [
+              "0",
+              "3000",
+              "77/100"
+            ],
+            [
+              "100000",
+              "4000",
+              "549/5000"
+            ],
+            [
+              "1100000",
+              "104000",
+              "1/5000"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "300",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-90000-C",
+                "side": "ask",
+                "version": 6,
+                "quantity": "1/10"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-P",
+                "side": "ask",
+                "version": 1,
+                "quantity": "1"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "7/10"
+            ],
+            [
+              "100000",
+              "3000",
+              "1/50"
+            ],
+            [
+              "95000",
+              "2500",
+              "7/25"
+            ]
+          ],
+          "expectation": "300",
+          "gap": "0"
+        }
+      }
+    }
+  },
+  {
+    "snapshot": "e83d6ee6bc1717b6fc740208a679dbcf19713d114e263d1f3b7c523fec3bd080",
+    "seq": 10,
+    "status": "theoretical",
+    "contracts": {
+      "Basket": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "161/200"
+            ],
+            [
+              "0",
+              "12000",
+              "1/200"
+            ],
+            [
+              "80000",
+              "4000",
+              "2/25"
+            ],
+            [
+              "100000",
+              "2000",
+              "1/10"
+            ],
+            [
+              "120000",
+              "0",
+              "1/100"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "1000",
+          "hedge": {
+            "cash": "1000",
+            "legs": []
+          },
+          "law": [
+            [
+              "90000",
+              "4000",
+              "9/50"
+            ],
+            [
+              "100000",
+              "3000",
+              "41/50"
+            ]
+          ],
+          "expectation": "1000",
+          "gap": "0"
+        }
+      },
+      "Spread": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "2500",
+              "3/25"
+            ],
+            [
+              "0",
+              "3000",
+              "77/100"
+            ],
+            [
+              "100000",
+              "4000",
+              "549/5000"
+            ],
+            [
+              "1100000",
+              "104000",
+              "1/5000"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "1000",
+          "hedge": {
+            "cash": "1000",
+            "legs": []
+          },
+          "law": [
+            [
+              "100000",
+              "3000",
+              "1"
+            ]
+          ],
+          "expectation": "1000",
+          "gap": "0"
+        }
+      }
+    }
+  },
+  {
+    "snapshot": "6e66b39c3096f1c07a5278e9c15716be707da8a61ad508f42e7fc09a20e4eb48",
+    "seq": 11,
+    "status": "theoretical",
+    "contracts": {
+      "Basket": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "4000",
+              "17/100"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ],
+            [
+              "90000",
+              "3000",
+              "11/20"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "300",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-90000-C",
+                "side": "ask",
+                "version": 11,
+                "quantity": "1/10"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-C",
+                "side": "ask",
+                "version": 10,
+                "quantity": "1"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "21/50"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ],
+            [
+              "90000",
+              "4000",
+              "9/50"
+            ],
+            [
+              "100000",
+              "3000",
+              "3/25"
+            ]
+          ],
+          "expectation": "300",
+          "gap": "0"
+        }
+      },
+      "Spread": {
+        "lower": {
+          "price": "0",
+          "hedge": {
+            "cash": "0",
+            "legs": []
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "18/25"
+            ],
+            [
+              "85000",
+              "2500",
+              "7/25"
+            ]
+          ],
+          "expectation": "0",
+          "gap": "0"
+        },
+        "upper": {
+          "price": "260",
+          "hedge": {
+            "cash": "0",
+            "legs": [
+              {
+                "symbol": "BTC_USDC-26MAR27-90000-C",
+                "side": "ask",
+                "version": 11,
+                "quantity": "1/10"
+              },
+              {
+                "symbol": "ETH_USDC-26MAR27-3000-P",
+                "side": "ask",
+                "version": 11,
+                "quantity": "1"
+              }
+            ]
+          },
+          "law": [
+            [
+              "0",
+              "3000",
+              "37/50"
+            ],
+            [
+              "90000",
+              "2000",
+              "1/50"
+            ],
+            [
+              "95000",
+              "2500",
+              "6/25"
+            ]
+          ],
+          "expectation": "260",
+          "gap": "0"
+        }
+      }
+    }
+  }
+]

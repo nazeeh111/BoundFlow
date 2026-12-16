@@ -1,0 +1,15 @@
+.env*
+.local/
+.venv*/
+.cache/
+.stackplus-review/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+.DS_Store
+dist/
+build/
+private/
+out/
