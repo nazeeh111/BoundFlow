@@ -1,7 +1,7 @@
 """Generate the public example from scratch. No venue data."""
 
-from datetime import datetime, timezone
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 EXPIRY = int(datetime(2027, 3, 26, 8, tzinfo=timezone.utc).timestamp() * 1000)

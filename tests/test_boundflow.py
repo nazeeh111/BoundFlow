@@ -1,9 +1,10 @@
 from copy import deepcopy
-from fractions import Fraction as F
+
 import pytest
-from boundflow.check import Book, verify, check_stream, load, portfolio
-from boundflow.engine import Engine, replay, METHODS, hypothetical_repair
-from examples.generate import demo, config, event, option, EXPIRY, START
+
+from boundflow.check import Book, check_stream, load, portfolio, verify
+from boundflow.engine import METHODS, Engine, hypothetical_repair, replay
+from examples.generate import EXPIRY, START, config, demo, event, option
 
 
 @pytest.mark.parametrize("method", METHODS)
@@ -180,7 +181,7 @@ def test_checker_forgery():
 
 
 def test_failure(monkeypatch):
-    from boundflow.solver import Model, Failure
+    from boundflow.solver import Failure, Model
 
     def fail(*args):
         raise Failure("forced")
